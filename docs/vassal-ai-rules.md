@@ -150,7 +150,8 @@ send back what Vassal saved.
 - Write each build to a **new, versioned file name**. Never overwrite the last good build, or a module that
   is open in Vassal.
 - When the person saves the module in the editor, replace the contents of `module/` with that save and commit it as its own
-  step ("editor save"), before any further edit. Their save is the truth; never overwrite it with an older
+  step ("editor save"), before any further edit. Unpack with `unzip -DD` (or touch the files afterwards):
+  plain unzip gives each file its old time, and git can then miss a change that kept a file's size. Their save is the truth; never overwrite it with an older
   copy of yours.
 - **AI notes travel inside the module**: keep `module/AI/AI-NOTES.md`, so anyone who later maintains the
   module with only the `.vmod` (another designer, another AI) gets the context. The `AI/` folder is for
