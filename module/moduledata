@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <data version="1">
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <extra1/>
   <extra2/>
   <VassalVersion>3.8.4</VassalVersion>
-  <dateSaved>1797756987924</dateSaved>
+  <dateSaved>1797765159533</dateSaved>
   <description>Test module for the AI rules' GitHub workflows</description>
   <name>AI Rules Test</name>
 </data>
