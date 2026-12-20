@@ -26,7 +26,7 @@
     </VASSAL.build.module.PrototypesContainer>
     <VASSAL.build.module.PieceWindow defaultWidth="0" hidden="false" hotkey="" icon="" name="Pieces" scale="1.0" text="Pieces" tooltip="Pieces">
         <VASSAL.build.widget.ListWidget divider="-1" entryName="Units" height="0" scale="1.0" width="0">
-            <VASSAL.build.widget.PieceSlot entryName="Red Unit" gpid="0" height="60" width="60">+/null/prototype;Unit	piece;;;red.png;Red Unit/	null;0;0;0;0</VASSAL.build.widget.PieceSlot>
+            <VASSAL.build.widget.PieceSlot entryName="Red Unit" gpid="0" height="60" width="60">+/null/prototype;Unit	piece;;;missing.png;Red Unit/	null;0;0;0;0</VASSAL.build.widget.PieceSlot>
             <VASSAL.build.widget.PieceSlot entryName="Blue Unit" gpid="1" height="60" width="60">+/null/prototype;Unit	piece;;;blue.png;Blue Unit/	null;0;0;1;0</VASSAL.build.widget.PieceSlot>
         </VASSAL.build.widget.ListWidget>
     </VASSAL.build.module.PieceWindow>
