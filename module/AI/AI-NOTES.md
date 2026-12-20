@@ -1,5 +1,5 @@
-Rules version: 3.0
-Current rules: not yet published
+Rules version: 3.1
+Current rules: https://github.com/RiverWanderer-Vassal/vassal-base/tree/main/docs/ai-rules
 Agreed Vassal: 3.8.4
 Minimum Vassal: 3.8.0
 Source: this repository
