@@ -156,11 +156,14 @@ def main():
 
     # 3. Images
     have = {n[len("images/"):] for n in m.names if n.startswith("images/")}
-    used = set()
-    for tok in SPLIT_RE.split(text):
-        tok = tok.strip()
-        if tok.lower().endswith(IMG_EXT):
-            used.add(tok[len("/images/"):] if tok.startswith("/images/") else tok.split("/")[-1] if tok.startswith("images/") else tok)
+    def image_names(xml_text):
+        names = set()
+        for tok in SPLIT_RE.split(xml_text):
+            tok = tok.strip()
+            if tok.lower().endswith(IMG_EXT):
+                names.add(tok[len("/images/"):] if tok.startswith("/images/") else tok.split("/")[-1] if tok.startswith("images/") else tok)
+        return names
+    used = image_names(text)
     def found(u, pool=have):
         # Vassal also finds a name with ".gif" added (old modules); a leading escape letter may stick to a name
         return any(c in pool or os.path.basename(c) in pool for c in (u, u + ".gif", u[1:]))
@@ -168,12 +171,14 @@ def main():
     missing = sorted(u for u in used if not found(u))
     if base is not None:
         base_have = {n[len("images/"):] for n in base.names if n.startswith("images/")}
-        newly = [u for u in missing if found(u, base_have)]
-        old_missing = [u for u in missing if u not in newly]
+        base_used = image_names(html.unescape(base.read(base.build).decode("utf-8", "replace")))
+        base_missing = {u for u in base_used if not found(u, base_have)}
+        newly = [u for u in missing if u not in base_missing]   # missing now, but not missing in the baseline
+        old_missing = [u for u in missing if u in base_missing]
     else:
         newly, old_missing = [], missing
     if newly:
-        errors.append(f"{len(newly)} image(s) used but not in images/ (the baseline had them): {', '.join(newly[:10])}")
+        errors.append(f"{len(newly)} image(s) used but not in images/ (new since the baseline): {', '.join(newly[:10])}")
     if old_missing:
         warns.append(f"{len(old_missing)} image name(s) not found in images/: {', '.join(old_missing[:30])}{' ...' if len(old_missing) > 30 else ''}")
     low = {h.lower(): h for h in have}
@@ -237,7 +242,7 @@ def main():
     info.append(f"module version {v_build}; last saved by Vassal {vv}")
     if a.agreed_vassal and vv and vv != a.agreed_vassal:
         warns.append(f"last saved by Vassal {vv}, not the agreed version {a.agreed_vassal}")
-    if a.min_vassal and vv and version_tuple(vv) > version_tuple(a.min_vassal):
+    if a.min_vassal and vv and not a.agreed_vassal and version_tuple(vv) > version_tuple(a.min_vassal):
         warns.append(f"last saved by Vassal {vv}, newer than the stated minimum {a.min_vassal}: check nothing newer was used")
     if base_root is not None:
         bvv = base_root.get("VassalVersion")
