@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<VASSAL.build.GameModule ModuleOther1="" ModuleOther2="" VassalVersion="3.8.4" description="Test module for the AI rules' GitHub workflows" name="AI Rules Test" nextPieceSlotId="2" version="0.1.0">
+<VASSAL.build.GameModule ModuleOther1="" ModuleOther2="" VassalVersion="3.8.4" description="Test module for the AI rules' GitHub workflows" name="AI Rules Test" nextPieceSlotId="2" version="0.1.1">
     <VASSAL.build.module.BasicCommandEncoder/>
     <VASSAL.build.module.Documentation>
         <VASSAL.build.module.documentation.BrowserHelpFile startingPage="{&quot;https://github.com/riverwanderer/vassal-ai-rules-test/issues/new?template=report.yml&amp;version=&quot; + ModuleVersion + &quot;&amp;vassal=&quot; + VassalVersionRunning}" title="Report an issue"/>
