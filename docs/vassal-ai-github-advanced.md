@@ -28,6 +28,8 @@ adopt any of them. The basic rules still apply in full, and the person still dec
   person uploads the same `.vmod` with the same notes, following the Library's upload guide
   (https://forum.vassalengine.org/t/how-to-upload-modules-to-the-game-library-service/85586). The AI
   gives a checklist: file, version, notes, the project page's Copyright and Licence section still true.
+- The workflow can also be run by hand (Actions > Release > Run workflow, with the tag): it then tags the
+  commit itself. Use this where tags can't be pushed.
 - A test build for testers: tag `v<version>-test`; the workflow marks it as a pre-release. Never upload
   a test build to the Library.
 

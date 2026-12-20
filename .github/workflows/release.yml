@@ -4,6 +4,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:   # or run it by hand (Actions > Release > Run workflow): it tags main itself
+    inputs:
+      tag:
+        description: "Tag to release, e.g. v1.2.3 or v1.2.3-test"
+        required: true
 # write only to create the release; runs on tags, which only maintainers can push
 permissions:
   contents: write
@@ -11,13 +16,16 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Build and check (only module/ goes into the .vmod)
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          TAG="${GITHUB_REF_NAME}"; VER="${TAG#v}"; VER="${VER%-test}"
+          [[ "$TAG" =~ ^v[0-9A-Za-z.]+(-test)?$ ]] || { echo "tag $TAG is not v<version> or v<version>-test"; exit 1; }
+          VER="${TAG#v}"; VER="${VER%-test}"
           MODVER=$(python3 -I -c "import xml.etree.ElementTree as E; print(E.parse('module/moduledata').findtext('version'))")
           [ "$VER" = "$MODVER" ] || { echo "tag $TAG does not match module version $MODVER"; exit 1; }
           NAME=$(python3 -I -c "import xml.etree.ElementTree as E; print(E.parse('module/moduledata').findtext('name').replace(' ', '_'))")
@@ -27,8 +35,10 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          PRE=""; case "$GITHUB_REF_NAME" in *-test) PRE="--prerelease";; esac
+          PRE=""; case "$TAG" in *-test) PRE="--prerelease";; esac
           # notes: the changelog's first entry; adjust the file name to the module's changelog
           NOTES=$(awk 'NR==1,/^$/' CHANGELOG.md 2>/dev/null || echo "See the changelog.")
-          gh release create "$GITHUB_REF_NAME" builds/*.vmod --title "$GITHUB_REF_NAME" --notes "$NOTES" $PRE
+          # creates the tag on this commit when it was run by hand
+          gh release create "$TAG" builds/*.vmod --target "$GITHUB_SHA" --title "$TAG" --notes "$NOTES" $PRE
