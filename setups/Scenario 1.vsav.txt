@@ -1,7 +1,7 @@
 begin_save
 
 \
-+/1797765052773/piece;;;red.png;Red Unit/Main Map;100;100;0;1;UniqueID;1797765052773\
++/1797765052773/piece;;;red.png;Red Unit/Main Map;300;250;0;1;UniqueID;1797765052773\
 +/1797765052777/piece;;;blue.png;Blue Unit/Main Map;200;100;1;1;UniqueID;1797765052777
 Main MapBoardPicker	Main Board	0	0
 end_save
